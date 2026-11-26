@@ -193,7 +193,7 @@ fn disk_meter(s: &App, t: &Theme) -> El {
                 .gap(6.0)
                 .center_y()
                 .child(icon(&icons::TRASH, 12.0).color(k.c.icon_muted))
-                .child(text(format!("{} in the {}", tidy_core::format::bytes(s.in_trash), crate::os::TRASH)).font(k.ty.small).color(k.c.text_muted).grow(1.0).min_w(0.0))
+                .child(text(format!("{} in the {}", tidy_core::format::bytes(s.in_trash), crate::os::TRASH)).font(k.ty.small).color(k.c.text_muted).grow(1.0).min_w(0.0).truncate())
                 .child(
                     row()
                         .key("empty-trash")
@@ -214,7 +214,8 @@ fn disk_meter(s: &App, t: &Theme) -> El {
                             }
                         })
                         .child(
-                            text(if confirming { "Empty for good?".to_owned() } else { format!("Empty {}", crate::os::TRASH) })
+                            // Short, so the row fits the sidebar; the label and help say the rest.
+                            text(if confirming { "Confirm" } else { "Empty" })
                                 .font(k.ty.text_xsmall_medium)
                                 .color(if confirming { k.c.danger.fg } else { k.c.text_base }),
                         ),
